@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Theme
+  bg-slate-800 page · bg-slate-700 cards · text-slate-50 headings
+  text-slate-300 paragraphs · text-slate-400 muted · sky-500 accent · sky-600 CTA hover
+*/
+:root {
+  --radius: 0.75rem;
+  --background: var(--color-slate-900);
+  --foreground: var(--color-slate-300);
+  --card: var(--color-slate-800);
+  --card-foreground: var(--color-slate-300);
+  --popover: var(--color-slate-700);
+  --popover-foreground: var(--color-slate-300);
+  --primary: var(--color-sky-500);
+  --primary-foreground: var(--color-slate-950);
+  --secondary: var(--color-slate-700);
+  --secondary-foreground: var(--color-slate-50);
+  --muted: var(--color-slate-700);
+  --muted-foreground: var(--color-slate-400);
+  --accent: var(--color-slate-700);
+  --accent-foreground: var(--color-slate-50);
+  --destructive: var(--color-red-500);
+  --border: var(--color-slate-600);
+  --input: var(--color-slate-600);
+  --ring: var(--color-sky-500);
+}
+
+@theme inline {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-slate-800 font-sans text-slate-300 antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display text-slate-50;
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+/* One page-load moment: the hero content settles in. */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-in {
+  animation: hero-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero-in-delay {
+  animation-delay: 0.12s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-in { animation: none; }
+}
