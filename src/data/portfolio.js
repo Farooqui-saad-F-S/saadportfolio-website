@@ -56,7 +56,7 @@ export const projects = [
     description:
       "An environmental awareness project focused on making air and water quality information easier to understand through a clean interface, educational content and visualizations.",
     tags: ["React", "Tailwind CSS", "APIs"],
-    link: "https://ecolens-sand.vercel.app/",
+    link: "https://ecolensairwater.netlify.app/",
   },
   {
     title: "Task Manager",
@@ -79,4 +79,15 @@ export const projects = [
     tags: ["HTML", "CSS", "Responsive"],
     link: "https://spotify-clone.farooquisaad.workers.dev/",
   },
+]
+
+// Values for the radar chart on the Skills section (0-100). Edit these to match your own level.
+export const radarSkills = [
+  { skill: "HTML & CSS", level: 85 },
+  { skill: "JavaScript", level: 80 },
+  { skill: "TailwindCSS", level: 75 },
+  { skill: "Git", level: 72 },
+  { skill: "React", level: 55 },
+  { skill: "Node.js", level: 45 },
+  { skill: "MongoDB", level: 35 },
 ]

@@ -7,7 +7,7 @@ function Card({ className, ...props }) {
     <div
       data-slot="card"
       className={cn(
-        "flex flex-col gap-4 rounded-xl border border-slate-600 bg-slate-800 p-6 text-slate-300 shadow-sm",
+        "flex flex-col gap-4 rounded-xl border border-slate-700 bg-slate-800 p-6 text-slate-300 shadow-sm",
         className
       )}
       {...props}

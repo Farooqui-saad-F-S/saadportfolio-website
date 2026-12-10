@@ -55,11 +55,18 @@ export default function Navbar() {
                 href={`#${id}`}
                 aria-current={active === id ? "page" : undefined}
                 className={cn(
-                  "rounded-md px-3 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-sky-500/50",
+                  "relative block rounded-md px-3 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-sky-500/50",
                   active === id ? "text-sky-500" : "text-slate-300 hover:text-slate-50"
                 )}
               >
                 {label}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute inset-x-3 -bottom-px h-0.5 origin-left rounded-full bg-sky-500 transition-transform duration-300",
+                    active === id ? "scale-x-100" : "scale-x-0"
+                  )}
+                />
               </a>
             </li>
           ))}
